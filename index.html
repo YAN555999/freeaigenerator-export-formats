@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG, JPEG or WebP: Choosing an Export Format After Generation</title>
+<meta name="description" content="A practical guide to picking PNG, JPEG or WebP after an AI image is generated: what each format keeps, what it costs in file size, and when to re-export.">
+<link rel="canonical" href="https://yan555999.github.io/freeaigenerator-export-formats/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:44rem;margin:2.5rem auto;padding:0 1.25rem;color:#1b1b1b}
+h1{font-size:1.7rem;line-height:1.3;margin-bottom:.4rem}
+h2{font-size:1.1rem;margin-top:2rem}
+ul{padding-left:1.1rem}
+li{margin:.35rem 0}
+a{color:#0b5cad}
+figure{margin:2rem 0}
+img{max-width:100%;height:auto;border:1px solid #e3e3e3;border-radius:6px}
+figcaption{font-size:.85rem;color:#666;margin-top:.5rem}
+footer{margin-top:2.5rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>PNG, JPEG or WebP: Choosing an Export Format After Generation</h1>
+<p>An image generator hands you a file, and the format it picked is rarely the one your next step needs. The choice matters less than people think for quality, and more than people think for file size and for what happens after a second edit. Here is how the three common formats behave once the picture already exists.</p>
+
+<figure>
+<img src="workspace.png" alt="The FreeAIGenerator.ai workspace with a prompt field and a single generated image" width="1200" height="630">
+<figcaption>The workspace after one generation. Export choices happen after this point, not before.</figcaption>
+</figure>
+
+<h2>PNG: the safe default for editing</h2>
+<p>PNG stores every pixel without lossy compression. If the image will be cropped, resized or put through another tool, PNG keeps the edges clean and does not add a second round of noise. The cost is size: a 1200 by 630 picture can easily reach a few megabytes. For a web page that is too heavy, for a print layout or a slide deck it is fine.</p>
+<p>PNG also keeps sharp lettering and flat colour areas intact, which matters for banners and simple graphics made with an image model. What it does not do is shrink a photo-like picture politely; a landscape with thousands of slight colour changes stays large.</p>
+
+<h2>JPEG: small files, and a second loss every time</h2>
+<p>JPEG throws away detail the eye is unlikely to notice, and it does so at a chosen quality level. Saved once at a reasonable quality, a generated image looks identical on screen. Saved, reopened, cropped and saved again, the compression compounds: edges soften and flat areas start to show faint blocks.</p>
+<p>The practical rule is to keep the original file untouched and export a JPEG copy at the end of the workflow, not in the middle of it. Resize first, then compress once.</p>
+
+<h2>WebP: the format for a page you publish</h2>
+<p>WebP compresses better than JPEG at the same visible quality and supports transparency the way PNG does. Browsers have accepted it for years, so a WebP file on a page is not a compatibility risk anymore. The downside is in older desktop software: some editors open WebP but save it back as PNG without telling you, which quietly undoes the size gain.</p>
+
+<h2>A short decision order</h2>
+<ul>
+<li><strong>Still editing?</strong> Keep the PNG the generator gave you.</li>
+<li><strong>Sending to a printer or a slide deck?</strong> PNG, no question.</li>
+<li><strong>Putting it on a page?</strong> Resize to the display width, then export WebP, with a JPEG fallback only for very old systems.</li>
+<li><strong>Posting to a social platform?</strong> JPEG at high quality; the platform re-compresses anyway.</li>
+</ul>
+
+<h2>Name the file before you export</h2>
+<p>Generators produce names like image_00042.png. Six of those in a downloads folder are impossible to sort later, and the name is the only searchable thing a file carries unless you add metadata. Rename as you save, with the subject, the crop and the date, for example lighthouse-crop-2026-12-10.png. Most image software keeps no useful description by default, so the filename does the job that tags would otherwise do.</p>
+
+<h2>What format cannot fix</h2>
+<p>No export setting repairs a bad crop or a hand with six fingers. Check the picture at full size before you export anything, because every format faithfully preserves the mistakes too. This is the same check described in the <a href="https://yan555999.github.io/freeaigenerator-image-checklist/">pre-flight image checklist</a>.</p>
+
+<h2>Where the generation part fits</h2>
+<p>If you are still at the stage of choosing a tool, the <a href="https://freeaigenerator.ai/ai-image-generator/">free AI image generator</a> runs in the browser with no account, gives one image per browser every 30 days, and hands back a file you can then treat as described above. A paid trial with 30 credits is separate: it needs an email check, lasts seven days and does not renew on its own.</p>
+<p>For a longer workflow walk-through, the <a href="https://freeaigenerator-vercel.vercel.app/">prompt-to-file walkthrough</a> covers the steps before this one.</p>
+</main>
+<footer>FreeAIGenerator.ai notes on practical image work.</footer>
+</body>
+</html>
